@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mi primer despliegue</title>
+    <style>
+      * { box-sizing: border-box; margin: 0; }
+      body { font-family: system-ui, sans-serif; background: #12092b; color: #fff; min-height: 100vh; display: grid; place-items: center; padding: 24px; }
+      main { width: 100%; max-width: 560px; background: #1d1146; border: 4px solid #b6ff3c; border-radius: 24px; padding: 28px; }
+      h1 { font-size: 1.9rem; line-height: 1.15; margin-bottom: 10px; }
+      p { color: #cfc6ff; line-height: 1.5; margin-bottom: 18px; }
+      dl { display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; font-size: 0.95rem; }
+      dt { color: #b6ff3c; font-weight: 700; }
+      dd { font-family: ui-monospace, monospace; word-break: break-all; }
+      .error { color: #ff4a4a; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Tu página ya está en internet</h1>
+      <p>Si ves esto desde una dirección que no es <code>localhost</code>, el despliegue funcionó. Abajo está lo que responde tu servidor.</p>
+      <dl id="datos"><dt>Estado</dt><dd>Consultando al servidor…</dd></dl>
+    </main>
+    <script>
+      const datos = document.getElementById("datos");
+      fetch("/api/estado")
+        .then((res) => res.json())
+        .then((info) => {
+          datos.innerHTML = Object.entries(info)
+            .map(([clave, valor]) => `<dt>${clave}</dt><dd>${valor}</dd>`)
+            .join("");
+        })
+        .catch(() => {
+          datos.innerHTML = '<dt>Estado</dt><dd class="error">No se pudo consultar /api/estado</dd>';
+        });
+    </script>
+  </body>
+</html>
